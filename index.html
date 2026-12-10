@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Math Magic Lab – Hành trình giải cứu Vương quốc Phân số, Toán 4, Bài 53–55.">
+  <title>Math Magic Lab – Hành trình giải cứu Vương quốc Phân số</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232878c8'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23ffc857' font-family='sans-serif' font-weight='700'%3E%C2%BD%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Nhân vật gốc, vẽ bằng SVG: không dùng hình ảnh có bản quyền -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- MIKA: nhà thám hiểm nhỏ tuổi -->
+      <symbol id="ch-mika" viewBox="0 0 120 140">
+        <rect x="30" y="80" width="14" height="36" rx="6" fill="#ff806e"/>
+        <rect x="38" y="76" width="44" height="50" rx="14" fill="#2e9fd8"/>
+        <rect x="34" y="82" width="12" height="32" rx="6" fill="#ff806e"/>
+        <rect x="46" y="120" width="12" height="16" rx="5" fill="#183153"/>
+        <rect x="62" y="120" width="12" height="16" rx="5" fill="#183153"/>
+        <circle cx="60" cy="50" r="31" fill="#ffd9b8"/>
+        <path d="M 29 48 Q 30 18 60 19 Q 90 18 91 48 Q 84 34 60 36 Q 36 34 29 48 Z" fill="#5a3522"/>
+        <ellipse cx="60" cy="24" rx="37" ry="8" fill="#c98a3b"/>
+        <rect x="41" y="8" width="38" height="18" rx="8" fill="#c98a3b"/>
+        <rect x="41" y="18" width="38" height="4" fill="#ffc857"/>
+        <circle cx="48" cy="54" r="5" fill="#183153"/>
+        <circle cx="72" cy="54" r="5" fill="#183153"/>
+        <circle cx="50" cy="52" r="1.8" fill="#fff"/>
+        <circle cx="74" cy="52" r="1.8" fill="#fff"/>
+        <path d="M 49 68 Q 60 78 71 68" stroke="#183153" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="40" cy="64" r="4" fill="#ff9b8e" opacity=".6"/>
+        <circle cx="80" cy="64" r="4" fill="#ff9b8e" opacity=".6"/>
+      </symbol>
+
+      <!-- BỐT BỐP: robot trợ lý Toán học -->
+      <symbol id="ch-bop" viewBox="0 0 120 140">
+        <line x1="60" y1="8" x2="60" y2="26" stroke="#2878c8" stroke-width="4"/>
+        <circle cx="60" cy="7" r="6" fill="#ffc857"/>
+        <rect x="24" y="26" width="72" height="56" rx="20" fill="#cfe8ff" stroke="#2878c8" stroke-width="3"/>
+        <rect x="34" y="40" width="52" height="28" rx="12" fill="#183153"/>
+        <circle cx="48" cy="54" r="7" fill="#7fe3ff"/>
+        <circle cx="72" cy="54" r="7" fill="#7fe3ff"/>
+        <circle cx="50" cy="52" r="2" fill="#fff"/>
+        <circle cx="74" cy="52" r="2" fill="#fff"/>
+        <rect x="50" y="72" width="20" height="4" rx="2" fill="#2878c8"/>
+        <rect x="36" y="88" width="48" height="40" rx="12" fill="#ffc857"/>
+        <circle cx="60" cy="104" r="6" fill="#fff8e8" stroke="#63440a" stroke-width="2"/>
+        <circle cx="46" cy="116" r="3" fill="#63440a"/>
+        <circle cx="74" cy="116" r="3" fill="#63440a"/>
+        <rect x="22" y="92" width="14" height="28" rx="7" fill="#cfe8ff" stroke="#2878c8" stroke-width="2"/>
+        <rect x="84" y="92" width="14" height="28" rx="7" fill="#cfe8ff" stroke="#2878c8" stroke-width="2"/>
+      </symbol>
+
+      <!-- GIÁO SƯ PHÂN SỐ: cụ cú thông thái -->
+      <symbol id="ch-giaosu" viewBox="0 0 120 140">
+        <path d="M 30 36 L 36 12 L 50 30 Z" fill="#9b7bd6"/>
+        <path d="M 90 36 L 84 12 L 70 30 Z" fill="#9b7bd6"/>
+        <ellipse cx="60" cy="84" rx="42" ry="48" fill="#9b7bd6"/>
+        <ellipse cx="60" cy="100" rx="26" ry="28" fill="#f3e9ff"/>
+        <circle cx="44" cy="58" r="17" fill="#fff" stroke="#183153" stroke-width="2"/>
+        <circle cx="76" cy="58" r="17" fill="#fff" stroke="#183153" stroke-width="2"/>
+        <circle cx="46" cy="60" r="7" fill="#183153"/>
+        <circle cx="74" cy="60" r="7" fill="#183153"/>
+        <circle cx="48" cy="58" r="2" fill="#fff"/>
+        <circle cx="76" cy="58" r="2" fill="#fff"/>
+        <path d="M 27 58 Q 60 48 93 58" stroke="#ffc857" stroke-width="4" fill="none"/>
+        <circle cx="44" cy="58" r="17" fill="none" stroke="#ffc857" stroke-width="3"/>
+        <circle cx="76" cy="58" r="17" fill="none" stroke="#ffc857" stroke-width="3"/>
+        <path d="M 56 74 L 64 74 L 60 83 Z" fill="#ffc857"/>
+        <rect x="40" y="112" width="40" height="8" rx="3" fill="#ffc857"/>
+        <rect x="44" y="104" width="32" height="8" rx="3" fill="#ff806e"/>
+      </symbol>
+
+      <!-- BÓNG MỜ: đám sương tinh nghịch -->
+      <symbol id="ch-bongmo" viewBox="0 0 120 140">
+        <path d="M 60 14 C 96 14 104 50 102 80 C 100 110 110 124 92 126 C 80 128 78 114 66 120 C 52 128 46 118 36 124 C 22 128 18 110 22 92 C 14 60 24 14 60 14 Z" fill="#5b4b8a" opacity=".92"/>
+        <path d="M 60 24 C 84 24 90 52 88 74" stroke="#a99bd9" stroke-width="5" fill="none" stroke-linecap="round" opacity=".6"/>
+        <ellipse cx="46" cy="62" rx="11" ry="13" fill="#fff"/>
+        <ellipse cx="76" cy="62" rx="11" ry="13" fill="#fff"/>
+        <circle cx="49" cy="66" r="5.5" fill="#183153"/>
+        <circle cx="79" cy="66" r="5.5" fill="#183153"/>
+        <path d="M 38 46 Q 46 40 54 46" stroke="#5b4b8a" stroke-width="3" fill="none"/>
+        <path d="M 68 46 Q 76 40 84 46" stroke="#5b4b8a" stroke-width="3" fill="none"/>
+        <path d="M 48 92 Q 60 100 72 92" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">✨</span>
+      <span>
+        <strong>MATH MAGIC LAB</strong>
+        <small>Xưởng Toán học kỳ diệu</small>
+      </span>
+    </div>
+    <button id="menuToggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="mainMenu">☰ Menu</button>
+    <nav id="mainMenu" class="menu" aria-label="Điều hướng chính">
+      <button type="button" data-go="home">🏠 Trang chủ</button>
+      <button type="button" data-go="map">🗺️ Bản đồ</button>
+      <button type="button" data-go="journal">📔 Nhật ký</button>
+      <button type="button" data-go="assess">📊 Đánh giá</button>
+      <button type="button" data-go="cycle">🧭 Quy trình 12 bước</button>
+      <button type="button" data-go="games">🎮 Trò chơi</button>
+      <button type="button" data-go="sheets">🖨️ Kho phiếu</button>
+      <button type="button" data-go="teacher">📘 Góc giáo viên</button>
+      <button type="button" data-go="help">❔ Hướng dẫn</button>
+    </nav>
+    <button id="soundBtn" class="icon-btn" type="button" aria-pressed="false" aria-label="Bật âm thanh">🔇</button>
+  </header>
+
+  <main id="app" tabindex="-1" aria-live="off"></main>
+
+  <footer>
+    <p id="appFooter">Math Magic Lab · Chặng 1 (Bài 53–55) · Học bằng trực quan – Khám phá bằng trải nghiệm</p>
+  </footer>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/math.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/cycle.js"></script>
+  <script src="js/adaptive.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/content.js"></script>
+  <script src="js/gamesview.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
