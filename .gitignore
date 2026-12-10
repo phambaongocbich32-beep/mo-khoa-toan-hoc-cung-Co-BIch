@@ -1,0 +1,3 @@
+# Ảnh sinh ra khi chạy browser_zones.py; không theo dõi trong Git
+tests/shots/
+__pycache__/
